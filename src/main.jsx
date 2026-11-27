@@ -1,32 +1,32 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Menu, X, FileText, Copy, Check,
-  BrainCircuit, Database, Eye, Users, FileSearch, Sparkles, Code2, Workflow, ShieldCheck
+  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Menu, X, FileText, Copy, Check, Building2,
+  BrainCircuit, Database, Eye, Users, FileSearch, Sparkles, Code2, Workflow
 } from "lucide-react";
 import "./styles.css";
-import { UI, FR, LangCtx } from "./i18n.jsx";
 
 const EMAIL = "kennaifer@gmail.com";
 const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent("Hello Khadija")}`;
 const GITHUB = "https://github.com/Khadijaenn";
 const LINKEDIN = "https://www.linkedin.com/in/khadija-ennaifer/";
-const CV_URL = "cv.pdf"; // put your CV in /public/cv.pdf (or set to null to hide the button)
+const CV_EN = "cv-en.pdf"; // CV files live in /public
+const CV_FR = "cv-fr.pdf";
 
 const projects = [
   {
     number: "01",
-    type: "CURRENT FOCUS · APPLIED AI",
+    type: "CURRENT FOCUS · GENERATIVE AI",
     title: "RAG for Aviation Maintenance",
-    description: "Designing a retrieval-augmented generation system that delivers relevant, traceable answers from large and heterogeneous maintenance documentation, with retrieval strategies compared using metrics.",
-    tags: ["RAG", "LLMs", "Information Retrieval", "Python"],
-    note: "Thesis internship · Airbus · 2026",
+    description: "Designing a RAG system that returns traceable, source-cited answers from large, heterogeneous aviation maintenance documentation, with retrieval strategies compared using information-retrieval metrics.",
+    tags: ["RAG", "LLMs", "NLP", "Information Retrieval", "Python"],
+    note: "MSc thesis internship · Airbus · 2026",
     icon: BrainCircuit,
     featured: true,
     details: {
       problem: "Maintenance documentation is large, varied in format and constantly updated. Finding the right passage quickly, and being able to trust and trace the answer, is hard.",
-      approach: ["Retrieval-augmented generation over large, heterogeneous technical documentation", "Answers designed to be relevant and traceable to their source", "Alternative retrieval strategies compared using retrieval metrics", "Generated answers evaluated on relevance, faithfulness and usefulness", "Design-science approach combined with experimental evaluation"],
+      approach: ["Retrieval-Augmented Generation (RAG) that returns traceable, source-cited answers", "Alternative retrieval strategies compared using information-retrieval metrics", "Generated answers evaluated on relevance, faithfulness and usefulness", "Design-science approach combined with experimental evaluation"],
       results: [],
       disclaimer: "Described at a high level. Details of this work are internal to Airbus and not shared publicly."
     }
@@ -35,19 +35,49 @@ const projects = [
     number: "02",
     type: "DOCUMENT INTELLIGENCE",
     title: "Invoice Intelligence",
-    description: "An end-to-end, fully on-premise invoice processing system: OCR plus a locally hosted, fine-tuned LLaMA model extract 6 key fields from invoices, with a manual review interface.",
+    description: "A fully on-premise invoice extraction pipeline: OCR plus a locally hosted, fine-tuned LLaMA model returning structured JSON, with a Flask app for manual review. Used on real client invoices.",
     tags: ["PaddleOCR", "Tesseract", "EasyOCR", "LLaMA", "Flask"],
     note: "Welyne · 2025",
     repo: "https://github.com/Khadijaenn/Invoice-Extraction-Project",
     icon: FileSearch,
     details: {
-      problem: "Invoices come in many layouts and contain sensitive data, so extraction had to be accurate and run without any external API.",
-      approach: ["OCR with PaddleOCR, Tesseract and EasyOCR to read the documents", "A locally hosted, fine-tuned LLaMA model extracts seller, buyer, total amount, currency, addresses and IBAN", "Regex fallback layer and batch processing for robustness", "Flask web application with database storage and a manual review interface", "Validated on real client invoices"],
-      results: ["Used successfully on real client invoices"]
+      problem: "Invoices come in many layouts and contain sensitive financial data, so extraction had to be accurate and run without any external API.",
+      approach: ["PDF, JPG and PNG inputs: OCR (PaddleOCR, Tesseract, EasyOCR) and text preprocessing", "A locally hosted, fine-tuned LLaMA model returns structured JSON with 6 fields: seller, buyer, total amount, currency, addresses and IBAN", "Regex fallback layer and batch processing for robustness", "Fully on-premise architecture, with no external API, to protect clients' financial data", "Flask web app (Bootstrap) with upload, SQLite / PostgreSQL storage and a manual review and correction interface"],
+      results: ["Used on real client invoices"]
     }
   },
   {
     number: "03",
+    type: "BUSINESS INTELLIGENCE",
+    title: "Snowflake Monitoring & Cost Optimisation",
+    description: "A monitoring tool for Snowflake administrators: a data model and a 4-page Power BI dashboard that exposed the costliest queries and warehouses, helping cut the Snowflake budget by about 30%.",
+    tags: ["Snowflake", "SQL", "Power BI", "DAX", "Stored Procedures"],
+    note: "BI4YOU · 2024–2025",
+    repo: "https://github.com/Khadijaenn/Khadijaenn-performance-analyzation-in-Snowflake",
+    icon: Database,
+    details: {
+      problem: "Give administrators visibility on usage, performance and cost of their Snowflake environment, and a way to reduce spending.",
+      approach: ["SQL views on SNOWFLAKE.ACCOUNT_USAGE and a data model", "4-page Power BI dashboard (DAX) with filters by period, user, warehouse and status, shipped with a reusable .pbit template", "Identified the slowest and costliest queries and warehouses, then optimised them with administrators: query rewrites, warehouse sizing, auto-suspend, clustering and resource monitors", "Managed access and tracked usage for 10 users: roles, permissions, query duration and credits", "Automated monitoring with stored procedures, documented the tool, and built an interface centralising the reports"],
+      results: ["Snowflake budget reduced by about 30%"]
+    }
+  },
+  {
+    number: "04",
+    type: "BI · PREDICTIVE MODELS",
+    title: "Engineering Document Delivery Tracking",
+    description: "A BI solution consolidating about 5,200 engineering documents into a MySQL data warehouse, with an 8-page Power BI dashboard and predictive models for delivery status and delays.",
+    tags: ["MySQL", "Python", "Power BI", "XGBoost", "scikit-learn"],
+    note: "Systra Dubai · End-of-studies internship · 2024",
+    icon: Workflow,
+    details: {
+      problem: "Project and department managers needed one reliable view of document deliveries, scattered across several Excel sources.",
+      approach: ["Consolidated 3 Excel sources (TIDP, Schedule, EDMS) into a MySQL data warehouse (Kimball model) through an automated Python ETL (pandas, SQLAlchemy)", "8-page Power BI dashboard: average delay, schedule performance index (SPI), progress, and submitted, approved and late documents", "Predictive models following CRISP-DM, deployed behind an authenticated web interface"],
+      results: ["Delivery status classification: XGBoost reached 84.7% accuracy vs 79.9% for logistic regression", "Delay prediction: Random Forest reached a MAE of 3.96 days vs 5.43 for linear regression"],
+      disclaimer: "End-of-studies internship at Systra Dubai. The code and data are not public."
+    }
+  },
+  {
+    number: "05",
     type: "UNSUPERVISED LEARNING",
     title: "Airline Customer Segmentation",
     description: "Segmented an airline's customer base into 6 behavioural and value-based profiles, then proposed a tailored marketing strategy for each to improve retention and loyalty.",
@@ -58,141 +88,90 @@ const projects = [
     icon: Users,
     details: {
       problem: "Understand an airline's customers well enough to target retention and loyalty actions, instead of treating everyone the same.",
-      approach: ["Two perspectives on the customer: value-based and behavioural", "Preprocessing: outlier handling (DBSCAN, capping), feature engineering, scaling", "Compared K-Means, Hierarchical, Mean-Shift, HDBSCAN, GMM, SOM and Autoencoders", "Merged the best solutions into final customer segments and profiled them", "Personalised marketing recommendations for each segment", "Streamlit dashboard to explore the results"],
+      approach: ["Two perspectives on the customer: value-based and behavioural", "Preprocessing: outlier handling (DBSCAN, capping), feature engineering, scaling", "Compared K-Means, Hierarchical, Mean-Shift, HDBSCAN, GMM, SOM and Autoencoders", "Merged the best solutions into final customer segments and profiled them", "Personalised marketing strategy for each segment", "Streamlit dashboard to explore the results"],
       results: ["6 customer segments, from \"Jet Lag Legends\" (loyal, high-value) to \"Ghost Passengers\" (at risk of churn)", "K-Means, SOM and Autoencoders gave the best balance of separation, stability and interpretability", "Awarded best project (20/20)"]
     }
   },
   {
-    number: "04",
+    number: "06",
     type: "COMPUTER VISION",
     title: "WikiArt — Painting Classification",
     description: "A deep-learning workflow to classify paintings by artist, from preprocessing and a baseline to transfer learning with DenseNet-121, EfficientNet and Vision Transformer.",
     tags: ["TensorFlow", "DenseNet-121", "EfficientNet", "ViT"],
-    note: "Group project · NOVA IMS · 2026 · 13,340 images, 23 artists",
+    note: "Group project · NOVA IMS · 2026",
     repo: "https://github.com/mohammadjalali/novaims_deeplearning_project",
     icon: Eye,
     details: {
-      problem: "Recognise the artist behind a painting across 23 artists and 13,340 images.",
+      problem: "Recognise the artist behind a painting from its image.",
       approach: ["Preprocessing and a baseline model", "Transfer learning with DenseNet-121, EfficientNet and Vision Transformer (ViT)", "Reusable evaluation utilities (training curves, confusion matrix, classification report) packaged as a Python module"],
       results: []
     }
   },
   {
-    number: "05",
-    type: "NATURAL LANGUAGE PROCESSING",
-    title: "Twitter Sentiment Analysis",
-    description: "Fine-tuned a transformer model for sentiment classification and evaluated its performance using validation accuracy and macro F1-score.",
-    tags: ["Python", "NLP", "Transformers", "RoBERTa"],
-    note: "Academic project",
+    number: "07",
+    type: "INTERNAL AI TOOL",
+    title: "AiSYSTance — Bridge Design Assistant",
+    description: "An internal AI tool that recommends solutions to bridge engineers. I worked on the AI algorithm and built the web interface cataloguing past projects, with search and filters.",
+    tags: ["Python", "MySQL", "ETL", "HTML / CSS / JS"],
+    note: "Systra Dubai · Summer 2023",
     icon: Sparkles,
     details: {
-      problem: "Classify the sentiment of short, noisy social-media text.",
-      approach: ["Fine-tuned a RoBERTa transformer for sentiment classification", "Evaluated with validation accuracy and macro F1-score"],
-      results: []
-    }
-  },
-  {
-    number: "06",
-    type: "MACHINE LEARNING · MLOPS",
-    title: "Rainfall Prediction",
-    description: "Built an end-to-end machine-learning workflow, from data preparation and experiment tracking to model evaluation and API deployment.",
-    tags: ["Kedro", "XGBoost", "MLflow", "FastAPI"],
-    note: "Australia weather dataset",
-    icon: Workflow,
-    details: {
-      problem: "Predict rainfall from the Australian weather dataset, with a workflow that is reproducible end to end.",
-      approach: ["Kedro pipeline for data preparation and training", "XGBoost for modelling", "MLflow for experiment tracking", "FastAPI to serve the model"],
-      results: []
-    }
-  },
-  {
-    number: "07",
-    type: "BUSINESS INTELLIGENCE · COST & PERFORMANCE",
-    title: "Snowflake Monitoring & Cost Optimization",
-    description: "A Power BI monitoring tool and optimization work that helped administrators cut the Snowflake budget by about 30% and manage access for a team of 10.",
-    tags: ["Snowflake", "Power BI", "DAX", "SQL", "Stored Procedures"],
-    note: "BI4YOU · 2024–2025",
-    repo: "https://github.com/Khadijaenn/Khadijaenn-performance-analyzation-in-Snowflake",
-    icon: Database,
-    details: {
-      problem: "Give administrators clear visibility on who uses what, what it costs and which queries are slow, beyond the limited native Snowflake views, and act on it.",
-      approach: ["SQL views on SNOWFLAKE.ACCOUNT_USAGE in a dedicated database, exposing query type, warehouse and size, duration, credits, user and status", "4-page Power BI dashboard: data model, relationships, DAX measures, filters by period, user, warehouse and status", "An interface centralizing the Power BI reports and the analyses, built to support administrators’ decisions", "Optimization with administrators: query rewrites, warehouse sizing and auto-suspend, clustering, resource monitors", "Roles, users and access rights for a team of 10 (BI consultants, IT, developers), with usage tracked per employee", "Ongoing maintenance: stored procedures, reusable Power BI template (.pbit), functional documentation"],
-      results: ["About 30% reduction in the Snowflake budget", "Access and usage managed for a team of 10 users", "Prototype analysis: about 9,400 queries over 6 weeks; SHOW and SELECT about 66% of volume"]
+      problem: "Past bridge projects were stored as unstructured files, which made it hard for engineers to reuse earlier solutions.",
+      approach: ["ETL pipeline (collection, extraction, cleaning, transformation) loading unstructured data (Excel, PDF, plans) on thousands of bridges into a MySQL database", "Worked on the AI algorithm recommending solutions to engineers", "Built the web interface with search and filters cataloguing past projects"],
+      results: [],
+      disclaimer: "Internal tool built during a summer internship at Systra Dubai. The code and data are not public."
     }
   },
   {
     number: "08",
-    type: "BI · DATA ENGINEERING · ML",
-    title: "Delivery Tracking BI & Prediction",
-    description: "An end-to-end BI solution: 3 Excel sources consolidated in a MySQL data warehouse, an 8-page Power BI dashboard, two predictive models and a web interface.",
-    tags: ["MySQL", "Python", "Power BI", "XGBoost"],
-    note: "Systra Dubai · End-of-studies project · 2024",
-    icon: Workflow,
+    type: "BI · CONSTRUCTION",
+    title: "BIM Quality Control Dashboard",
+    description: "Evaluated eLODy, a BIM model quality-control solution connected to Autodesk Construction Cloud, and designed a Power BI dashboard on 273,000 BIM objects and 3.26 million checks.",
+    tags: ["Power BI", "BIM", "Autodesk Construction Cloud"],
+    note: "Systra Dubai · 2024",
+    icon: Building2,
     details: {
-      problem: "Document deliveries on engineering projects were tracked in scattered Excel files: time-consuming, hard to customize, with limited visualization and no way to anticipate delays.",
-      approach: ["Consolidated 3 Excel sources (about 5,200 documents) into a MySQL warehouse with a Kimball dimensional model, using an automated Python ETL (pandas, SQLAlchemy)", "8-page Power BI dashboard: average delay, schedule performance index (SPI), progress %, submitted, approved and late documents", "Predictive models (CRISP-DM): delivery status classification and delay-days regression", "Web interface with authentication giving access to the dashboard and the prediction forms"],
-      results: ["Delivery status: XGBoost reached 84.7% accuracy (logistic regression 79.9%)", "Delay in days: Random Forest MAE of 3.96 days (linear regression 5.43)"],
-      disclaimer: "End-of-studies project at Systra Dubai. The code and data are not public."
-    }
-  },
-  {
-    number: "09",
-    type: "BIM QUALITY CONTROL · BI",
-    title: "eLODy — BIM Quality Dashboard",
-    description: "A Power BI dashboard on the quality-control results of eLODy, a tool that checks BIM (IFC) models, built on an ACC test dataset.",
-    tags: ["Power BI", "BIM / IFC", "Excel", "Data quality"],
-    note: "Systra Dubai · 2024 · ACC test data",
-    icon: ShieldCheck,
-    details: {
-      problem: "eLODy checks BIM models, but the team needed a global view of the results and a clear idea of which data to capture, and how.",
-      approach: ["Used eLODy’s detailed Excel KPI exports to define the information needed for global dashboarding", "3-page Power BI dashboard: navigation, overview, error classification details", "Tracked validated, non-validated and unclassified objects, file name, property and IFC errors, and available (249) vs. used (22) classifications", "Compared two ways of capturing the data: directly in eLODy or from Excel files"],
-      results: ["273,000 BIM objects and 3.26 million checks analyzed on the test dataset", "Single analytical view of the results: recurring anomalies, BIM compliance and priority corrective actions made visible to project teams", "Errors down by 17% afterwards"],
-      disclaimer: "Internal Systra work, shown here with test data only. The code is not public."
+      problem: "Track the quality and compliance of BIM models and decide which corrective actions to prioritise.",
+      approach: ["Evaluated eLODy, a BIM model quality-control solution connected to Autodesk Construction Cloud", "Designed a 3-page Power BI dashboard on 273,000 BIM objects and 3.26 million checks", "Dashboard built to track compliance and prioritise corrective actions"],
+      results: [],
+      disclaimer: "Work done during an internship at Systra Dubai. The code and data are not public."
     }
   }
 ];
 
 const experiences = [
-  { date: "OCT 2026 — PRESENT", role: "Data Science & AI Intern", company: "Airbus · Lisbon, Portugal",
-    bullets: ["Designing and implementing a Retrieval-Augmented Generation (RAG) system that delivers relevant, traceable answers from large, heterogeneous aviation maintenance documentation.", "Comparing retrieval strategies with information retrieval metrics, and evaluating generated answers on relevance, faithfulness and usefulness.", "Applying a design-science approach combined with experimental evaluation."],
-    skills: "Python · LLMs · RAG · NLP · Information retrieval" },
-  { date: "JUN 2025 — DEC 2025", role: "Data Scientist, AI (Fixed-Term Contract)", company: "Welyne · Tunisia, then remote from Portugal",
-    bullets: ["Designed and deployed an automated invoice extraction system (PDF, JPG, PNG): OCR (PaddleOCR, Tesseract, EasyOCR), text preprocessing, then a locally hosted, fine-tuned LLaMA model returning structured JSON with 6 fields (seller, buyer, total amount, currency, addresses, IBAN).", "Added a regex fallback and batch processing; fully on-premise (no external API) to protect clients’ financial data.", "Built a Flask app (Bootstrap) with database storage (SQLite / PostgreSQL) and a manual review interface, used on real client invoices."],
+  { date: "OCT 2026 — PRESENT", role: "Data Science & AI Intern", company: "Airbus · Lisbon, Portugal · MSc thesis internship (NOVA IMS)",
+    bullets: ["Designing a Retrieval-Augmented Generation (RAG) system that returns traceable, source-cited answers from large, heterogeneous aviation maintenance documentation.", "Comparing alternative retrieval strategies using information retrieval metrics, and evaluating generated answers on relevance, faithfulness and usefulness."],
+    skills: "Python · LLMs · RAG · NLP" },
+  { date: "JUN 2025 — DEC 2025", role: "Data Scientist, AI (Fixed-term contract)", company: "Welyne · Tunisia (remote from Portugal)",
+    bullets: ["Designed and deployed an automated invoice extraction system: OCR (PaddleOCR, Tesseract, EasyOCR), then a locally hosted, fine-tuned LLaMA model returning structured JSON with 6 fields (seller, buyer, total amount, currency, addresses, IBAN).", "Added a regex fallback layer and batch processing, with a fully on-premise architecture (no external API) to protect the confidentiality of clients' financial data.", "Built a Flask web application with invoice upload, SQLite / PostgreSQL storage and a manual review and correction interface, used on real client invoices."],
     skills: "Python · LLM fine-tuning · NLP · OCR · Flask" },
-  { date: "JUN 2024 — MAY 2025", role: "Data Science & AI Consultant (Permanent Contract)", company: "BI4YOU · Tunisia",
-    bullets: ["Designed end to end a Snowflake monitoring tool for administrators: SQL views on SNOWFLAKE.ACCOUNT_USAGE, data model and a 4-page Power BI dashboard (DAX measures, filters by period, user, warehouse and status).", "Built an interface centralizing the Power BI reports and the performance and cost analyses, to support administrators’ decisions (budget, resources, optimizations).", "Cut the Snowflake budget by about 30%: identified the slowest and costliest queries and warehouses, then optimized with administrators (query rewrites, warehouse sizing and auto-suspend, clustering, resource monitors).", "Managed access and tracked usage for a team of 10 users (BI consultants, IT, developers): roles, permissions, queries, duration and credits per user, warehouse and database.", "Maintained and evolved the tool: automated monitoring with stored procedures, a reusable Power BI template (.pbit) and functional documentation; contributed to decision-support and digital transformation initiatives."],
-    skills: "Snowflake · SQL · Query optimization · Access management · Power BI · DAX" },
-  { date: "FEB 2024 — JUN 2024", role: "Business Intelligence Intern (End-of-Studies Internship)", company: "Systra Dubai · United Arab Emirates",
-    bullets: ["Consolidated 3 Excel sources (about 5,200 documents) into a MySQL data warehouse (Kimball model) through an automated Python ETL, to track engineering document deliveries.", "Built an 8-page Power BI dashboard: average delay, schedule performance index (SPI), progress %, submitted, approved and late documents.", "Developed predictive models: delivery status (XGBoost, 84.7% accuracy) and delay in days (Random Forest, MAE of 3.96 days), deployed through a web interface with authentication.", "Built a Power BI quality-control dashboard for BIM models (eLODy, ACC test data)."],
-    skills: "Python · MySQL · Dimensional modeling · Power BI · XGBoost" },
-  { date: "MAY 2023 — AUG 2023", role: "Business Intelligence Intern", company: "Systra Dubai · United Arab Emirates",
-    bullets: ["Cleaned and extracted unstructured data (Excel, PDF, plans) on thousands of SYSTRA bridges through an ETL pipeline (collection, extraction, cleaning, transformation) into a MySQL database.", "Contributed to AiSYSTance, an internal tool combining databases and AI to recommend solutions to engineers in bridge design: worked within a team on the AI algorithm and built the web interface (search and filters) cataloguing past projects.", "Built Power BI dashboards (DAX) for the department head and his manager (live bridge project, team workload) to save time and give a clear view."],
-    skills: "Python · MySQL · ETL · Power BI · DAX · HTML / CSS / JS" },
+  { date: "JUN 2024 — MAY 2025", role: "BI & Data Consultant (Permanent contract)", company: "BI4YOU · Tunisia",
+    bullets: ["Designed end to end a Snowflake monitoring tool for administrators: SQL views, a data model and a 4-page Power BI dashboard (DAX), shipped with a reusable .pbit template.", "Cut the Snowflake budget by about 30% by identifying the slowest and costliest queries and warehouses, then optimising them with administrators.", "Managed access and tracked usage for 10 users, automated monitoring with stored procedures, and built an interface centralising Power BI reports and cost and performance analyses."],
+    skills: "Snowflake · SQL · Power BI · DAX · Query optimisation · Stored procedures" },
+  { date: "FEB 2024 — JUN 2024", role: "Business Intelligence Intern (End-of-studies internship)", company: "Systra Dubai · United Arab Emirates",
+    bullets: ["Built a BI solution to track engineering document deliveries: consolidated 3 Excel sources (about 5,200 documents) into a MySQL data warehouse (Kimball model) through an automated Python ETL.", "Delivered an 8-page Power BI dashboard for project and department managers (delays, SPI, progress, late documents).", "Developed predictive models (CRISP-DM): XGBoost classification reached 84.7% accuracy vs 79.9% for logistic regression; Random Forest delay prediction reached a MAE of 3.96 days vs 5.43 for linear regression. Deployed behind an authenticated web interface.", "Evaluated eLODy, a BIM quality-control solution, and designed a Power BI dashboard on 273,000 BIM objects and 3.26 million checks."],
+    skills: "Python · MySQL · ETL · Power BI · XGBoost · scikit-learn" },
+  { date: "MAY 2023 — AUG 2023", role: "Business Intelligence Intern (Summer internship)", company: "Systra Dubai · United Arab Emirates",
+    bullets: ["Built an ETL pipeline loading unstructured data (Excel, PDF, plans) on thousands of bridges into a MySQL database.", "Contributed to AiSYSTance, an internal AI tool recommending solutions to bridge engineers: worked on the AI algorithm and built the web interface (search and filters) cataloguing past projects.", "Built Power BI dashboards (DAX) for the department head showing live bridge project status and team workload."],
+    skills: "Python · MySQL · ETL · Power BI · DAX · HTML / CSS / JavaScript" },
   { date: "2023 — 2025", role: "Volunteer Instructor, English & Computer Science", company: "Seif Center · Tunisia", bullets: [] }
 ];
 
 const skillGroups = [
-  { label: "AI & MACHINE LEARNING", items: ["LLM Fine-tuning", "RAG", "NLP", "OCR", "Deep Learning", "Computer Vision", "Azure AI", "GCP", "Transformers", "PyTorch", "TensorFlow", "Scikit-learn", "XGBoost"] },
-  { label: "DATA & DATABASES", items: ["SQL / Oracle", "MySQL", "MongoDB", "Snowflake", "ETL", "Data Modeling", "Data Warehousing", "Data Mining"] },
-  { label: "BI & VISUALISATION", items: ["Power BI", "DAX", "Power Query", "Streamlit", "Qlik Sense", "Excel", "Power Platform"] },
-  { label: "DEVELOPMENT & MLOPS", items: ["Python", "Flask", "FastAPI", "HTML / CSS / JS", "MLflow", "Kedro", "Git", "UML / Draw.io"] }
+  { label: "GENERATIVE AI & NLP", items: ["LLM Fine-tuning", "RAG", "Retrieval Evaluation", "OCR", "PaddleOCR", "Tesseract", "EasyOCR"] },
+  { label: "MACHINE LEARNING", items: ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost", "Deep Learning", "Computer Vision", "Clustering"] },
+  { label: "DATA & BI", items: ["Python (pandas, SQLAlchemy)", "SQL", "Snowflake", "MySQL", "PostgreSQL", "ETL", "Dimensional Modeling", "Power BI / DAX"] },
+  { label: "DEVELOPMENT & DEPLOYMENT", items: ["Flask", "Streamlit", "Git", "HTML / CSS / JavaScript", "Azure AI"] }
 ];
 
 const education = [
   { title: "MSc Data Science & Advanced Analytics", place: "NOVA IMS · Universidade NOVA de Lisboa · Major in Data Science", date: "2025 — 2027" },
-  { title: "Master 1 (evening classes)", place: "ESEN · La Manouba, Tunisia · alongside a full-time permanent job", date: "2024 — 2025" },
-  { title: "Bachelor in Business Intelligence", place: "ESEN · La Manouba, Tunisia · Graduated with “Très Bien” and the jury’s congratulations", date: "2021 — 2024" }
-];
-
-const achievements = [
-  ["Best project, Airline Customer Segmentation (20/20)", "2026"],
-  ["Crustacean Age Prediction Hackathon · Gradient Boosting", "2024"],
-  ["El Maken Hackathon · KNN classification + BI dashboard", "2023"],
-  ["Mathematics Competition · Represented Tunisia", "2017"]
+  { title: "Master's Year 1 in Business Intelligence", place: "ESEN · La Manouba, Tunisia · Evening program", date: "2024 — 2025" },
+  { title: "Bachelor in Business Intelligence", place: "ESEN · La Manouba, Tunisia · Graduated “Très Bien” with the jury’s congratulations", date: "2021 — 2024" }
 ];
 
 const certifications = [
-  { title: "Qlik Sense", issuer: "Udemy", date: "2026", links: [] },
   { title: "Azure AI Fundamentals", issuer: "Microsoft Certified", date: "NOV 2024", links: [["Verify", "https://www.credly.com/badges/ebb556e7-5b37-490e-aecb-94eda511aff3/linked_in_profile"]] },
   { title: "TOEIC · 900 / 990", issuer: "Amideast Tunisia", date: "JAN 2025", links: [] },
   { title: "Snowflake Hands-On Essentials", issuer: "Snowflake · 3 workshops: Data Warehousing, Data Application Builders, Collaboration & Cost Estimation", date: "JUL 2024", links: [["Data Warehousing", "https://achieve.snowflake.com/01ac31e3-3f82-43ff-9bc6-47f0af9baa86"], ["Data Apps", "https://achieve.snowflake.com/f2764fc3-bf60-4574-9739-c7683d46873b"], ["Collaboration", "https://achieve.snowflake.com/e72cd4c9-e593-4b36-bb78-0a9f035b02d0"]] },
@@ -205,7 +184,7 @@ const community = [
   { date: "2023 — 2025", title: "Volunteer Instructor", place: "Seif Center · Tunisia", text: "Taught English and computer science as a volunteer instructor." },
   { date: "2026", title: "Best Project · 20/20", place: "NOVA IMS · Data Mining", text: "Airline customer segmentation, awarded the top grade for the class project." },
   { date: "2024", title: "Crustacean Age Prediction Hackathon", place: "Hackathon", text: "Built a Gradient Boosting model to predict crustacean age." },
-  { date: "2023", title: "El Maken Hackathon", place: "Hackathon", text: "KNN classification combined with a BI dashboard. Our team won the prize." },
+  { date: "2023", title: "El Maken Hackathon · Winning team", place: "Hackathon", text: "KNN classification model combined with a BI dashboard." },
   { date: "2017", title: "Mathematics Competition", place: "National team", text: "Represented Tunisia in a mathematics competition." }
 ];
 
@@ -232,22 +211,13 @@ const recommendations = [
   }
 ];
 
-const languages = [["French", "C2"], ["English", "C1 · TOEIC 900/990"], ["Arabic", "C2"], ["Portuguese", "A1"]];
-
-const EN_DATA = { projects, experiences, skillGroups, education, certifications, community, recommendations, languages };
-const merge = (en, fr) => en.map((x, i) => ({ ...x, ...(fr?.[i] || {}), ...(x.details ? { details: { ...x.details, ...(fr?.[i]?.details || {}) } } : {}) }));
-const getData = (lang) => lang === "fr" ? {
-  projects: merge(projects, FR.projects), experiences: merge(experiences, FR.experiences), skillGroups: merge(skillGroups, FR.skillGroups),
-  education: merge(education, FR.education), certifications: merge(certifications, FR.certifications), community: merge(community, FR.community),
-  recommendations: merge(recommendations, FR.recommendations), languages: FR.languages
-} : EN_DATA;
+const languages = [["Arabic", "C2"], ["French", "C2"], ["English", "C1"], ["Portuguese", "A1"]];
 
 function SectionHeading({ eyebrow, title, text }) {
   return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>;
 }
 
 function ProjectModal({ project, onClose }) {
-  const { t } = useContext(LangCtx);
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
@@ -263,20 +233,19 @@ function ProjectModal({ project, onClose }) {
         <div className="project-top"><span className="project-number">{project.number}</span><span className="project-type">{project.type}</span><span className="project-icon"><Icon size={19}/></span></div>
         <h3>{project.title}</h3>
         <span className="modal-note">{project.note}</span>
-        <h4>{t.problem}</h4><p>{d.problem}</p>
-        <h4>{t.built}</h4>
+        <h4>The problem</h4><p>{d.problem}</p>
+        <h4>What I built</h4>
         <ul>{d.approach.map(a=><li key={a}>{a}</li>)}</ul>
-        {d.results.length>0 && <><h4>{t.results}</h4><ul>{d.results.map(r=><li key={r}>{r}</li>)}</ul></>}
+        {d.results.length>0 && <><h4>Results</h4><ul>{d.results.map(r=><li key={r}>{r}</li>)}</ul></>}
         {d.disclaimer && <p className="modal-disclaimer">{d.disclaimer}</p>}
         <div className="tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-        {!d.disclaimer && <div className="modal-actions"><a className="button button-primary" href={project.repo || GITHUB} target="_blank" rel="noreferrer"><Github size={16}/> {project.repo ? t.code : t.gh}</a>{project.demo && <a className="button button-ghost" href={project.demo} target="_blank" rel="noreferrer">{t.demo} <ArrowUpRight size={15}/></a>}</div>}
+        {!d.disclaimer && <div className="modal-actions"><a className="button button-primary" href={project.repo || GITHUB} target="_blank" rel="noreferrer"><Github size={16}/> {project.repo ? "View the code" : "See my GitHub"}</a>{project.demo && <a className="button button-ghost" href={project.demo} target="_blank" rel="noreferrer">Live dashboard <ArrowUpRight size={15}/></a>}</div>}
       </motion.div>
     </motion.div>
   );
 }
 
 function ContactActions() {
-  const { t } = useContext(LangCtx);
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try { await navigator.clipboard.writeText(EMAIL); }
@@ -287,9 +256,9 @@ function ContactActions() {
     <>
       <div className="contact-email">{EMAIL}</div>
       <div className="contact-actions">
-        <a className="button button-primary" href={`mailto:${EMAIL}`}>{t.hello} <ArrowUpRight size={16}/></a>
-        <button className="button button-ghost" onClick={copy}>{copied ? <>{t.copied} <Check size={15}/></> : <>{t.copyBtn} <Copy size={15}/></>}</button>
-        <a className="button button-ghost" href={GMAIL} target="_blank" rel="noreferrer">{t.gmail} <ArrowUpRight size={15}/></a>
+        <a className="button button-primary" href={`mailto:${EMAIL}`}>Say hello <ArrowUpRight size={16}/></a>
+        <button className="button button-ghost" onClick={copy}>{copied ? <>Copied <Check size={15}/></> : <>Copy email <Copy size={15}/></>}</button>
+        <a className="button button-ghost" href={GMAIL} target="_blank" rel="noreferrer">Open in Gmail <ArrowUpRight size={15}/></a>
       </div>
     </>
   );
@@ -298,106 +267,100 @@ function ContactActions() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState(null);
-  const [lang, setLang] = useState(() => { try { const v = localStorage.getItem("lang"); if (v) return v; } catch {} return (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en"; });
-  useEffect(() => { document.documentElement.lang = lang; try { localStorage.setItem("lang", lang); } catch {} }, [lang]);
-  const t = UI[lang];
-  const { projects, experiences, skillGroups, education, certifications, community, recommendations, languages } = getData(lang);
-  const links = ["#about", "#experience", "#projects", "#skills", "#certifications"].map((h, i) => [t.nav[i], h]);
+  const links = [["About","#about"],["Experience","#experience"],["Projects","#projects"],["Skills","#skills"],["Certifications","#certifications"]];
   return (
-    <LangCtx.Provider value={{ lang, t }}>
     <div className="site-shell">
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="nav wrap">
         <a className="brand" href="#home">KE<span>.</span></a>
         <nav>{links.map(([l,h])=><a key={l} href={h}>{l}</a>)}</nav>
-        <button className="lang-toggle" onClick={()=>setLang(lang==="en"?"fr":"en")} aria-label="Language">{lang==="en"?"FR":"EN"}</button>
-        <a className="nav-contact" href="#contact">{t.talk} <ArrowUpRight size={14}/></a>
+        <a className="nav-contact" href="#contact">LET'S TALK <ArrowUpRight size={14}/></a>
         <button className="menu-toggle" onClick={()=>setMenuOpen(o=>!o)} aria-label="Menu" aria-expanded={menuOpen}>{menuOpen?<X size={20}/>:<Menu size={20}/>}</button>
-        {menuOpen && <div className="mobile-menu">{links.map(([l,h])=><a key={l} href={h} onClick={()=>setMenuOpen(false)}>{l}</a>)}<a href="#contact" onClick={()=>setMenuOpen(false)}>{t.contact}</a></div>}
+        {menuOpen && <div className="mobile-menu">{links.map(([l,h])=><a key={l} href={h} onClick={()=>setMenuOpen(false)}>{l}</a>)}<a href="#contact" onClick={()=>setMenuOpen(false)}>Contact</a></div>}
       </header>
 
       <main>
         <section className="hero wrap" id="home">
           <motion.div className="hero-copy" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.7}}>
-            <div className="availability"><span className="pulse" /> {t.avail}</div>
-            <p className="hero-kicker">{t.kicker}</p>
-            <h1>{t.h1}</h1>
-            <p className="hero-description">{t.heroDesc}</p>
+            <div className="availability"><span className="pulse" /> AVAILABLE FROM FEBRUARY 2027</div>
+            <p className="hero-kicker">HELLO, I'M KHADIJA ENNAIFER</p>
+            <h1>Building at the<br/><span>intersection</span> of<br/>data & intelligence<span className="dot">.</span></h1>
+            <p className="hero-description">Data Scientist / ML Engineer focused on generative AI and NLP. I build AI systems from data to deployment: RAG over technical documentation, OCR + LLM pipelines, ML models and BI dashboards delivered to real teams.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#projects">{t.explore} <ArrowUpRight size={16}/></a>
-              <a className="button button-ghost" href="#contact">{t.touch} <Mail size={15}/></a>
-              <a className="button button-ghost" href={lang==="fr"?"cv-fr.pdf":"cv-en.pdf"} target="_blank" rel="noreferrer">CV <FileText size={15}/></a>
+              <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={16}/></a>
+              <a className="button button-ghost" href="#contact">Get in touch <Mail size={15}/></a>
+              <a className="button button-ghost" href={CV_EN} target="_blank" rel="noreferrer">CV · EN <FileText size={15}/></a>
+              <a className="button button-ghost" href={CV_FR} target="_blank" rel="noreferrer">CV · FR</a>
               <a className="button button-icon" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17}/></a>
               <a className="button button-icon" href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a>
             </div>
-            <div className="hero-meta"><span><MapPin size={14}/> {t.loc}</span><span className="meta-separator">·</span><span>{t.langsLine}</span></div>
+            <div className="hero-meta"><span><MapPin size={14}/> Lisbon, Portugal</span><span className="meta-separator">·</span><span>Arabic · French · English · Portuguese</span></div>
           </motion.div>
 
           <motion.div className="portrait-wrap" initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.15}}>
             <div className="portrait-frame">
               <img className="portrait-image" src="portrait.jpg" alt="Khadija Ennaifer" />
-              <div className="portrait-caption"><span className="caption-mark">✳</span><span>{t.caption}</span></div>
+              <div className="portrait-caption"><span className="caption-mark">✳</span><span>Curious mind.<br/>Human-centered AI.</span></div>
             </div>
-            <div className="floating-chip chip-top"><BrainCircuit size={15}/> {t.chipA}</div>
-            <div className="floating-chip chip-bottom"><Code2 size={15}/> {t.chipB}</div>
+            <div className="floating-chip chip-top"><BrainCircuit size={15}/> Applied AI</div>
+            <div className="floating-chip chip-bottom"><Code2 size={15}/> Data Science</div>
           </motion.div>
-          <a href="#about" className="scroll-cue"><span>{t.scroll}</span><ArrowDown size={14}/></a>
+          <a href="#about" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/></a>
         </section>
 
         <section className="about section wrap" id="about">
-          <SectionHeading eyebrow={t.aboutEy} title={t.aboutTitle} />
+          <SectionHeading eyebrow="01 / A LITTLE ABOUT ME" title={<>Curiosity, meet<br/><span className="muted-title">real-world problems.</span></>} />
           <div className="about-grid">
-            <p className="about-lead">{t.lead}</p>
-            <div className="about-body"><p>{t.p1}</p><p>{t.p2}</p><div className="about-facts"><div><strong>5</strong><span>{t.facts[0]}</span></div><div><strong>20/20</strong><span>{t.facts[1]}</span></div><div><strong>4</strong><span>{t.facts[2]}</span></div></div></div>
+            <p className="about-lead">I’m interested in building technology that does more than look impressive — it should solve a real problem, support people and make information more accessible.</p>
+            <div className="about-body"><p>With a background in Business Intelligence and an MSc in Data Science & Advanced Analytics at NOVA IMS, I have three years of experience building AI solutions across Tunisia, Dubai and Portugal. I’m available from February 2027 for Data Scientist and ML Engineer roles.</p><p>Recently, my focus has shifted toward applied AI: combining retrieval, language models and structured data to make complex knowledge easier to use — especially in demanding operational environments.</p><div className="about-facts"><div><strong>3</strong><span>YEARS OF EXPERIENCE</span></div><div><strong>30%</strong><span>SNOWFLAKE BUDGET CUT</span></div><div><strong>20/20</strong><span>BEST PROJECT AWARD</span></div></div></div>
           </div>
         </section>
 
         <section className="experience section wrap" id="experience">
-          <SectionHeading eyebrow={t.expEy} title={t.expTitle} text={t.expText} />
+          <SectionHeading eyebrow="02 / WHERE I'VE BEEN" title="Experience" text="A mix of data, engineering and applied problem-solving." />
           <div className="timeline">{experiences.map((item,i)=><motion.article className="timeline-item" key={item.date} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{delay:i*.05}}><div className="timeline-date">{item.date}</div><div className="timeline-marker"><span/></div><div className="timeline-content"><h3>{item.role}</h3><div className="company">{item.company}</div>{item.bullets.length>0 && <ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul>}{item.skills && <div className="timeline-skills">{item.skills}</div>}</div></motion.article>)}</div>
         </section>
 
         <section className="projects section wrap" id="projects">
-          <SectionHeading eyebrow={t.projEy} title={t.projTitle} text={t.projText} />
+          <SectionHeading eyebrow="03 / SELECTED WORK" title="Things I've built." text="A selection of projects where I explored, experimented and turned ideas into working solutions." />
           <div className="project-grid">{projects.map((project,i)=>{const Icon=project.icon;return <motion.article className={`project-card ${project.featured?"featured":""}`} key={project.number} role="button" tabIndex={0} onClick={()=>setActive(project)} onKeyDown={(e)=>(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),setActive(project))} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{delay:(i%2)*.08}}><div className="project-top"><span className="project-number">{project.number}</span><span className="project-type">{project.type}</span><span className="project-icon"><Icon size={19}/></span></div><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div><div className="project-bottom"><span>{project.note}</span><span className="project-arrow"><ArrowUpRight size={17}/></span></div></motion.article>})}</div>
         </section>
 
         <section className="skills section wrap" id="skills">
-          <SectionHeading eyebrow={t.skEy} title={t.skTitle} text={t.skText} />
+          <SectionHeading eyebrow="04 / SKILLS & TECHNOLOGIES" title="Tools of the trade." text="The languages, frameworks and platforms I use to turn data into working solutions." />
           <div className="skills-grid">{skillGroups.map(group=><div className="skill-group" key={group.label}><span className="eyebrow">{group.label}</span><div className="skill-list">{group.items.map(item=><span key={item}>{item}</span>)}</div></div>)}</div>
-          <div className="education-list">{education.map(e=><div className="education-card" key={e.title}><div><span className="eyebrow">{t.edu}</span><h3>{e.title}</h3><p>{e.place}</p></div><span className="education-date">{e.date}</span></div>)}</div>
+          <div className="education-list">{education.map(e=><div className="education-card" key={e.title}><div><span className="eyebrow">EDUCATION</span><h3>{e.title}</h3><p>{e.place}</p></div><span className="education-date">{e.date}</span></div>)}</div>
           <div className="extras-grid">
-            <div className="skill-group"><span className="eyebrow">{t.langs}</span><ul className="plain-list">{languages.map(([l,lv])=><li key={l}><span>{l}</span><em>{lv}</em></li>)}</ul></div>
+            <div className="skill-group"><span className="eyebrow">LANGUAGES</span><ul className="plain-list">{languages.map(([l,lv])=><li key={l}><span>{l}</span><em>{lv}</em></li>)}</ul></div>
           </div>
         </section>
 
         <section className="certs section wrap" id="certifications">
-          <SectionHeading eyebrow={t.certEy} title={t.certTitle} text={t.certText} />
+          <SectionHeading eyebrow="05 / CREDENTIALS" title="Licences & certifications." text="Continuous learning across AI, cloud, data platforms and BI." />
           <div className="certs-grid">{certifications.map(c=><div className="cert-card" key={c.title}><span className="cert-date">{c.date}</span><h3>{c.title}</h3><p>{c.issuer}</p>{c.links.length>0 && <div className="cert-links">{c.links.map(([l,u])=><a key={u} href={u} target="_blank" rel="noreferrer">{l} <ArrowUpRight size={12}/></a>)}</div>}</div>)}</div>
         </section>
 
         <section className="community section wrap" id="community">
-          <SectionHeading eyebrow={t.comEy} title={t.comTitle} text={t.comText} />
+          <SectionHeading eyebrow="06 / BEYOND THE CODE" title="Community & achievements." text="Teaching, competing and building outside of class and work." />
           <div className="certs-grid">{community.map(c=><div className="cert-card" key={c.title}><span className="cert-date">{c.date}</span><h3>{c.title}</h3><p className="cert-place">{c.place}</p><p>{c.text}</p></div>)}</div>
         </section>
 
         {recommendations.length>0 && <section className="recs section wrap" id="recommendations">
-          <SectionHeading eyebrow={t.recEy} title={t.recTitle} text={t.recText} />
-          <div className="recs-grid">{recommendations.map(r=><figure className="rec-card" key={r.name}><blockquote>“{r.quote}”</blockquote><figcaption><strong>{r.name}</strong><span>{r.title}{r.org ? ` · ${r.org}` : ""}</span>{r.date && <em>{r.date}</em>}{r.translated && <small>{t.translated}</small>}</figcaption></figure>)}</div>
+          <SectionHeading eyebrow="07 / WHAT OTHERS SAY" title="Recommendations." text="In the words of people I've worked with." />
+          <div className="recs-grid">{recommendations.map(r=><figure className="rec-card" key={r.name}><blockquote>“{r.quote}”</blockquote><figcaption><strong>{r.name}</strong><span>{r.title}{r.org ? ` · ${r.org}` : ""}</span>{r.date && <em>{r.date}</em>}{r.translated && <small>Translated from French</small>}</figcaption></figure>)}</div>
         </section>}
 
         <section className="contact section wrap" id="contact">
-          <span className="eyebrow">{recommendations.length>0 ? "08" : "07"} / {t.next}</span>
-          <h2>{t.contactH}</h2>
-          <p>{t.contactP}</p>
+          <span className="eyebrow">{recommendations.length>0 ? "08" : "07"} / WHAT'S NEXT?</span>
+          <h2>Have a good problem<br/>to <span>solve?</span></h2>
+          <p>I’d love to connect, exchange ideas or explore how data and AI can make a difference.</p>
           <ContactActions />
           <div className="socials"><a href={LINKEDIN} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><a href={GITHUB} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="mailto:kennaifer@gmail.com"><Mail size={17}/> Email</a></div>
         </section>
       </main>
       <AnimatePresence>{active && <ProjectModal project={active} onClose={()=>setActive(null)} />}</AnimatePresence>
-      <footer className="footer wrap"><a className="brand" href="#home">KE<span>.</span></a><span>{t.footer}</span><span>© {new Date().getFullYear()} Khadija Ennaifer</span></footer>
+      <footer className="footer wrap"><a className="brand" href="#home">KE<span>.</span></a><span>Designed & built with curiosity.</span><span>© {new Date().getFullYear()} Khadija Ennaifer</span></footer>
     </div>
-    </LangCtx.Provider>
   );
 }
 
