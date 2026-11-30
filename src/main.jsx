@@ -82,14 +82,14 @@ const projects = [
     title: "Airline Customer Segmentation",
     description: "Segmented an airline's customer base into 6 behavioural and value-based profiles, then proposed a tailored marketing strategy for each to improve retention and loyalty.",
     tags: ["K-Means", "HDBSCAN", "GMM", "Autoencoders", "Streamlit"],
-    note: "Group project · Best project 20/20 · 2026",
+    note: "Group project · 2026",
     repo: "https://github.com/barbara-sousa-franco/Data-Mining-Project",
     demo: "https://data-mining-project-sqywcswdyuxvbewkvh7uvu.streamlit.app/Value_Based_Segmentation",
     icon: Users,
     details: {
       problem: "Understand an airline's customers well enough to target retention and loyalty actions, instead of treating everyone the same.",
       approach: ["Two perspectives on the customer: value-based and behavioural", "Preprocessing: outlier handling (DBSCAN, capping), feature engineering, scaling", "Compared K-Means, Hierarchical, Mean-Shift, HDBSCAN, GMM, SOM and Autoencoders", "Merged the best solutions into final customer segments and profiled them", "Personalised marketing strategy for each segment", "Streamlit dashboard to explore the results"],
-      results: ["6 customer segments, from \"Jet Lag Legends\" (loyal, high-value) to \"Ghost Passengers\" (at risk of churn)", "K-Means, SOM and Autoencoders gave the best balance of separation, stability and interpretability", "Awarded best project (20/20)"]
+      results: ["6 customer segments, from \"Jet Lag Legends\" (loyal, high-value) to \"Ghost Passengers\" (at risk of churn)", "K-Means, SOM and Autoencoders gave the best balance of separation, stability and interpretability"]
     }
   },
   {
@@ -172,17 +172,16 @@ const education = [
 ];
 
 const certifications = [
-  { title: "Azure AI Fundamentals", issuer: "Microsoft Certified", date: "NOV 2024", links: [["Verify", "https://www.credly.com/badges/ebb556e7-5b37-490e-aecb-94eda511aff3/linked_in_profile"]] },
-  { title: "TOEIC · 900 / 990", issuer: "Amideast Tunisia", date: "JAN 2025", links: [] },
+  { title: "Azure AI Fundamentals", issuer: "Microsoft Certified", date: "NOV 2024", links: [["View certificate", "https://www.credly.com/badges/ebb556e7-5b37-490e-aecb-94eda511aff3/linked_in_profile"]] },
+  { title: "TOEIC · 900 / 990", issuer: "Amideast Tunisia", date: "JAN 2025", links: [["View certificate", "https://www.linkedin.com/in/khadija-ennaifer/overlay/Certifications/1993648510/treasury/?profileId=ACoAADlUoMMBHmi9RXuG0ZqoUxcyIEcH5nZKjbk"]] },
   { title: "Snowflake Hands-On Essentials", issuer: "Snowflake · 3 workshops: Data Warehousing, Data Application Builders, Collaboration & Cost Estimation", date: "JUL 2024", links: [["Data Warehousing", "https://achieve.snowflake.com/01ac31e3-3f82-43ff-9bc6-47f0af9baa86"], ["Data Apps", "https://achieve.snowflake.com/f2764fc3-bf60-4574-9739-c7683d46873b"], ["Collaboration", "https://achieve.snowflake.com/e72cd4c9-e593-4b36-bb78-0a9f035b02d0"]] },
-  { title: "Power Platform Fundamentals", issuer: "Microsoft Certified", date: "DEC 2023", links: [["Verify", "https://www.credly.com/badges/78bcef87-b92a-47e2-88a5-79da90da8e10/linked_in_profile"]] },
+  { title: "Power Platform Fundamentals", issuer: "Microsoft Certified", date: "DEC 2023", links: [["View certificate", "https://www.credly.com/badges/78bcef87-b92a-47e2-88a5-79da90da8e10/linked_in_profile"]] },
   { title: "Google Data Analytics · 3 courses", issuer: "Google via Coursera · Foundations, Ask Questions, Prepare Data", date: "FEB — MAR 2024", links: [["Foundations", "https://www.coursera.org/account/accomplishments/records/F62QFWSAFDWG"], ["Ask Questions", "https://www.coursera.org/account/accomplishments/records/SW5Q9C5UGMW6"], ["Prepare Data", "https://www.coursera.org/account/accomplishments/records/FB4U3T5NGHFN"]] },
   { title: "Power BI & UML", issuer: "LinkedIn Learning · Power BI dashboards, Power Query, database modelling with UML", date: "2023 — 2024", links: [["Power BI", "https://www.linkedin.com/learning/certificates/ccb801d678702058a59a049d92292b50e9c11cadd71a075fc225fcaed517f609/"], ["Power Query", "https://www.linkedin.com/learning/certificates/956646a73a657dae1f0549988bd0e7ac58cf78a84a9c39743cc507c8f721902c/"], ["UML", "https://www.linkedin.com/learning/certificates/66902ac1844902e59821ef1e3379708e53f291762ab2c73f5ecc3be75abec94f/"]] }
 ];
 
 const community = [
   { date: "2023 — 2025", title: "Volunteer Instructor", place: "Seif Center · Tunisia", text: "Taught English and computer science as a volunteer instructor." },
-  { date: "2026", title: "Best Project · 20/20", place: "NOVA IMS · Data Mining", text: "Airline customer segmentation, awarded the top grade for the class project." },
   { date: "2024", title: "Crustacean Age Prediction Hackathon", place: "Hackathon", text: "Built a Gradient Boosting model to predict crustacean age." },
   { date: "2023", title: "El Maken Hackathon · Winning team", place: "Hackathon", text: "KNN classification model combined with a BI dashboard." },
   { date: "2017", title: "Mathematics Competition", place: "National team", text: "Represented Tunisia in a mathematics competition." }
@@ -312,46 +311,50 @@ function App() {
           <SectionHeading eyebrow="01 / A LITTLE ABOUT ME" title={<>Curiosity, meet<br/><span className="muted-title">real-world problems.</span></>} />
           <div className="about-grid">
             <p className="about-lead">I’m interested in building technology that does more than look impressive — it should solve a real problem, support people and make information more accessible.</p>
-            <div className="about-body"><p>With a background in Business Intelligence and an MSc in Data Science & Advanced Analytics at NOVA IMS, I have three years of experience building AI solutions across Tunisia, Dubai and Portugal. I’m available from February 2027 for Data Scientist and ML Engineer roles.</p><p>Recently, my focus has shifted toward applied AI: combining retrieval, language models and structured data to make complex knowledge easier to use — especially in demanding operational environments.</p><div className="about-facts"><div><strong>3</strong><span>YEARS OF EXPERIENCE</span></div><div><strong>30%</strong><span>SNOWFLAKE BUDGET CUT</span></div><div><strong>20/20</strong><span>BEST PROJECT AWARD</span></div></div></div>
+            <div className="about-body"><p>With a background in Business Intelligence and an MSc in Data Science & Advanced Analytics at NOVA IMS, I have three years of experience building AI solutions across Tunisia, Dubai and Portugal. I’m available from February 2027 for Data Scientist and ML Engineer roles.</p><p>Recently, my focus has shifted toward applied AI: combining retrieval, language models and structured data to make complex knowledge easier to use — especially in demanding operational environments.</p><div className="about-facts"><div><strong>3</strong><span>YEARS OF EXPERIENCE</span></div><div><strong>30%</strong><span>SNOWFLAKE BUDGET CUT</span></div><div><strong>4</strong><span>LANGUAGES SPOKEN</span></div></div></div>
           </div>
         </section>
 
         <section className="experience section wrap" id="experience">
           <SectionHeading eyebrow="02 / WHERE I'VE BEEN" title="Experience" text="A mix of data, engineering and applied problem-solving." />
-          <div className="timeline">{experiences.map((item,i)=><motion.article className="timeline-item" key={item.date} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{delay:i*.05}}><div className="timeline-date">{item.date}</div><div className="timeline-marker"><span/></div><div className="timeline-content"><h3>{item.role}</h3><div className="company">{item.company}</div>{item.bullets.length>0 && <ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul>}{item.skills && <div className="timeline-skills">{item.skills}</div>}</div></motion.article>)}</div>
+          <div className="timeline">{experiences.map((item,i)=><motion.article className="timeline-item" key={item.date} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{delay:i*.05}}><div className="timeline-date">{item.date}</div><div className="timeline-marker"><span/></div><div className="timeline-content"><h3>{item.role}</h3><div className="company">{item.company}</div>{item.bullets.length>0 && <ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul>}{item.skills && <div className="tool-chips">{item.skills.split(" · ").map(t=><span key={t}>{t}</span>)}</div>}</div></motion.article>)}</div>
         </section>
 
         <section className="projects section wrap" id="projects">
-          <SectionHeading eyebrow="03 / SELECTED WORK" title="Things I've built." text="A selection of projects where I explored, experimented and turned ideas into working solutions." />
+          <SectionHeading eyebrow="03 / PROJECTS" title="Projects I've built." text="A selection of projects where I explored, experimented and turned ideas into working solutions." />
           <div className="project-grid">{projects.map((project,i)=>{const Icon=project.icon;return <motion.article className={`project-card ${project.featured?"featured":""}`} key={project.number} role="button" tabIndex={0} onClick={()=>setActive(project)} onKeyDown={(e)=>(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),setActive(project))} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{delay:(i%2)*.08}}><div className="project-top"><span className="project-number">{project.number}</span><span className="project-type">{project.type}</span><span className="project-icon"><Icon size={19}/></span></div><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div><div className="project-bottom"><span>{project.note}</span><span className="project-arrow"><ArrowUpRight size={17}/></span></div></motion.article>})}</div>
         </section>
 
+        <section className="education section wrap" id="education">
+          <SectionHeading eyebrow="04 / EDUCATION" title="Education." text="Where I studied and what I specialised in." />
+          <div className="education-list">{education.map(e=><div className="education-card" key={e.title}><div><h3>{e.title}</h3><p>{e.place}</p></div><span className="education-date">{e.date}</span></div>)}</div>
+        </section>
+
         <section className="skills section wrap" id="skills">
-          <SectionHeading eyebrow="04 / SKILLS & TECHNOLOGIES" title="Tools of the trade." text="The languages, frameworks and platforms I use to turn data into working solutions." />
+          <SectionHeading eyebrow="05 / SKILLS" title="My skills." text="The technologies I work with, and the languages I speak." />
           <div className="skills-grid">{skillGroups.map(group=><div className="skill-group" key={group.label}><span className="eyebrow">{group.label}</span><div className="skill-list">{group.items.map(item=><span key={item}>{item}</span>)}</div></div>)}</div>
-          <div className="education-list">{education.map(e=><div className="education-card" key={e.title}><div><span className="eyebrow">EDUCATION</span><h3>{e.title}</h3><p>{e.place}</p></div><span className="education-date">{e.date}</span></div>)}</div>
           <div className="extras-grid">
             <div className="skill-group"><span className="eyebrow">LANGUAGES</span><ul className="plain-list">{languages.map(([l,lv])=><li key={l}><span>{l}</span><em>{lv}</em></li>)}</ul></div>
           </div>
         </section>
 
         <section className="certs section wrap" id="certifications">
-          <SectionHeading eyebrow="05 / CREDENTIALS" title="Licences & certifications." text="Continuous learning across AI, cloud, data platforms and BI." />
+          <SectionHeading eyebrow="06 / CERTIFICATIONS" title="Licences & certifications." text="Continuous learning across AI, cloud, data platforms and BI." />
           <div className="certs-grid">{certifications.map(c=><div className="cert-card" key={c.title}><span className="cert-date">{c.date}</span><h3>{c.title}</h3><p>{c.issuer}</p>{c.links.length>0 && <div className="cert-links">{c.links.map(([l,u])=><a key={u} href={u} target="_blank" rel="noreferrer">{l} <ArrowUpRight size={12}/></a>)}</div>}</div>)}</div>
         </section>
 
         <section className="community section wrap" id="community">
-          <SectionHeading eyebrow="06 / BEYOND THE CODE" title="Community & achievements." text="Teaching, competing and building outside of class and work." />
+          <SectionHeading eyebrow="07 / BEYOND THE CODE" title="Community & achievements." text="Teaching, competing and building outside of class and work." />
           <div className="certs-grid">{community.map(c=><div className="cert-card" key={c.title}><span className="cert-date">{c.date}</span><h3>{c.title}</h3><p className="cert-place">{c.place}</p><p>{c.text}</p></div>)}</div>
         </section>
 
         {recommendations.length>0 && <section className="recs section wrap" id="recommendations">
-          <SectionHeading eyebrow="07 / WHAT OTHERS SAY" title="Recommendations." text="In the words of people I've worked with." />
+          <SectionHeading eyebrow="08 / WHAT OTHERS SAY" title="Recommendations." text="In the words of people I've worked with." />
           <div className="recs-grid">{recommendations.map(r=><figure className="rec-card" key={r.name}><blockquote>“{r.quote}”</blockquote><figcaption><strong>{r.name}</strong><span>{r.title}{r.org ? ` · ${r.org}` : ""}</span>{r.date && <em>{r.date}</em>}{r.translated && <small>Translated from French</small>}</figcaption></figure>)}</div>
         </section>}
 
         <section className="contact section wrap" id="contact">
-          <span className="eyebrow">{recommendations.length>0 ? "08" : "07"} / WHAT'S NEXT?</span>
+          <span className="eyebrow">{recommendations.length>0 ? "09" : "08"} / WHAT'S NEXT?</span>
           <h2>Have a good problem<br/>to <span>solve?</span></h2>
           <p>I’d love to connect, exchange ideas or explore how data and AI can make a difference.</p>
           <ContactActions />
