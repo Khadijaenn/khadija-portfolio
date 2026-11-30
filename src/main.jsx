@@ -353,9 +353,7 @@ function App() {
           <div className="recs-grid">{recommendations.map(r=><figure className="rec-card" key={r.name}><blockquote>“{r.quote}”</blockquote><figcaption><strong>{r.name}</strong><span>{r.title}{r.org ? ` · ${r.org}` : ""}</span>{r.date && <em>{r.date}</em>}{r.translated && <small>Translated from French</small>}</figcaption></figure>)}</div>
         </section>}
 
-        <section className="contact section wrap" id="contact">
-          <span className="eyebrow">{recommendations.length>0 ? "09" : "08"} / WHAT'S NEXT?</span>
-          <h2>Have a good problem<br/>to <span>solve?</span></h2>
+        <section className="contact section wrap" id="contact">        
           <p>I’d love to connect, exchange ideas or explore how data and AI can make a difference.</p>
           <ContactActions />
           <div className="socials"><a href={LINKEDIN} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><a href={GITHUB} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="mailto:kennaifer@gmail.com"><Mail size={17}/> Email</a></div>
